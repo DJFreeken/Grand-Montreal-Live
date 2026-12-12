@@ -1,0 +1,12 @@
+# Dépendances & builds locaux
+node_modules/
+dist/
+android/
+.DS_Store
+._*
+**/._*
+
+# Données brutes GTFS & tuiles de rendu vidéo (non nécessaires dans l'app)
+/data/
+render_timelapse
+*.mp4

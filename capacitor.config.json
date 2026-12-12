@@ -1,0 +1,11 @@
+{
+  "appId": "ca.montreal.live",
+  "appName": "Grand Montreal Live",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080c14"
+  }
+}
