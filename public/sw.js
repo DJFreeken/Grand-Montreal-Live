@@ -1,15 +1,15 @@
-/* Grand Montréal Live — Service Worker (PWA App Shell + GTFS Data Cache) */
+/* Grand Montréal Live — Service Worker (works at / or /Grand-Montreal-Live/) */
 
-const CACHE_VERSION = "mtl-live-v1";
+const CACHE_VERSION = "mtl-live-v2";
 const SHELL_ASSETS = [
-  "/",
-  "/index.html",
-  "/style.css",
-  "/app.js",
-  "/manifest.json",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/apple-touch-icon.png",
+  "./",
+  "./index.html",
+  "./style.css",
+  "./app.js",
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -34,8 +34,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
 
-  // 1. Same-origin GTFS data files (/data/*.json): Cache-first for instant startup
-  if (url.origin === self.location.origin && url.pathname.startsWith("/data/")) {
+  if (url.origin === self.location.origin && url.pathname.includes("/data/")) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
@@ -51,7 +50,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. Same-origin App Shell: Network-first with cache fallback
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)

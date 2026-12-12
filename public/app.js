@@ -980,7 +980,7 @@
     if (missing.length > 0) {
       await Promise.all(
         missing.map(async (a) => {
-          const data = await fetch(`/data/sched_${a}_${svc}.json`).then((r) => r.json());
+          const data = await fetch(`./data/sched_${a}_${svc}.json`).then((r) => r.json());
           state.schedules[svc][a] = data;
         })
       );
@@ -1000,11 +1000,11 @@
       elLoadingFill.style.width = "25%";
 
       const [routes, routesGeo, stops, railStations, shapes] = await Promise.all([
-        fetch("/data/routes.json").then((r) => r.json()),
-        fetch("/data/routes_geo.json").then((r) => r.json()),
-        fetch("/data/stops.json").then((r) => r.json()),
-        fetch("/data/rail_stations.json").then((r) => r.json()),
-        fetch("/data/shapes.json").then((r) => r.json()),
+        fetch("./data/routes.json").then((r) => r.json()),
+        fetch("./data/routes_geo.json").then((r) => r.json()),
+        fetch("./data/stops.json").then((r) => r.json()),
+        fetch("./data/rail_stations.json").then((r) => r.json()),
+        fetch("./data/shapes.json").then((r) => r.json()),
       ]);
 
       state.routes = routes;
@@ -1048,7 +1048,7 @@
   // ---------------------------------------------------------------------------
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch((err) => console.warn("SW error:", err));
+      navigator.serviceWorker.register("./sw.js").catch((err) => console.warn("SW error:", err));
     });
   }
 
